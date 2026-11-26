@@ -163,7 +163,9 @@ function readHash() {
   const [sceneId, ...rest] = location.hash.slice(1).split('&');
   const params = new URLSearchParams(rest.join('&'));
   for (const opt of info.options || [])
-    optionSel[opt.id] = opt.choices.some(c => c.id === params.get(opt.id)) ? params.get(opt.id) : opt.default;
+    optionSel[opt.id] = opt.type === 'toggle'
+      ? (['0', '1'].includes(params.get(opt.id)) ? params.get(opt.id) : opt.default)
+      : (opt.choices.some(c => c.id === params.get(opt.id)) ? params.get(opt.id) : opt.default);
   return sceneId;
 }
 function writeHash() {
@@ -179,8 +181,11 @@ async function loadOption(file) {
   return optionModels[file] = gltf.scene;
 }
 function applyOptions() {
+  const toggles = (info.options || []).filter(o => o.type === 'toggle');
+  for (const m of Object.values(optionModels))
+    m.traverse(n => { for (const t of toggles) if (n.name.startsWith(t.prefix)) n.visible = optionSel[t.id] === '1'; });
   for (const opt of info.options || [])
-    for (const c of opt.choices) {
+    for (const c of opt.choices || []) {
       const m = c.file && optionModels[c.file];
       if (m) m.visible = optionSel[opt.id] === c.id && (layerOn[opt.layer] ?? true);
     }
@@ -194,7 +199,14 @@ async function selectOption(opt, choiceId) {
 }
 function buildOptionsUI() {
   const el = document.getElementById('options');
-  for (const opt of info.options || []) {
+  const checks = document.createElement('div'); checks.className = 'layers';
+  for (const opt of (info.options || []).filter(o => o.type === 'toggle')) {
+    const label = document.createElement('label'); const cb = document.createElement('input');
+    cb.type = 'checkbox'; cb.checked = optionSel[opt.id] === '1';
+    cb.onchange = () => { optionSel[opt.id] = cb.checked ? '1' : '0'; applyOptions(); writeHash(); };
+    label.append(cb, ' ' + opt.label); checks.appendChild(label);
+  }
+  for (const opt of (info.options || []).filter(o => o.type !== 'toggle')) {
     const lab = document.createElement('div'); lab.className = 'label'; lab.textContent = opt.label;
     const seg = document.createElement('div'); seg.className = 'seg';
     for (const c of opt.choices) {
@@ -206,6 +218,7 @@ function buildOptionsUI() {
     }
     el.append(lab, seg);
   }
+  if (checks.children.length) { const lab = document.createElement('div'); lab.className = 'label'; lab.textContent = 'Extras'; el.append(lab, checks); }
 }
 
 function applyLayers() {
@@ -277,9 +290,9 @@ for (const s of info.scenes) sceneBtns.add(new Option(s.name, s.id));
 sceneBtns.onchange = () => show(sceneBtns.value);
 const startScene = readHash();
 buildOptionsUI();
-await Promise.all((info.options || []).flatMap(o => o.choices.filter(c => c.file && optionSel[o.id] === c.id).map(c => loadOption(c.file))));
+await Promise.all((info.options || []).flatMap(o => (o.choices || []).filter(c => c.file && optionSel[o.id] === c.id).map(c => loadOption(c.file))));
 await show(startScene);
-(info.options || []).forEach(o => o.choices.forEach(c => c.file && loadOption(c.file).then(applyOptions)));   // precarga
+(info.options || []).forEach(o => (o.choices || []).forEach(c => c.file && loadOption(c.file).then(applyOptions)));   // precarga
 info.scenes.forEach(s => loadScene(s));   // precarga las demás
 
 renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });

@@ -444,7 +444,8 @@
    "choices": [
     {
      "id": "mejora",
-     "label": "Ventanas mejora"
+     "label": "Ventanas mejora",
+     "file": "opciones/ventanas-mejora.glb"
     },
     {
      "id": "estandar",
@@ -452,6 +453,31 @@
      "file": "opciones/ventanas-estandar.glb"
     }
    ]
+  },
+  {
+   "id": "puerta",
+   "label": "Puerta terraza",
+   "layer": "Estructura",
+   "default": "oscilobatiente",
+   "choices": [
+    {
+     "id": "oscilobatiente",
+     "label": "Fijo + oscilobatiente",
+     "file": "opciones/puerta-terraza-oscilobatiente.glb"
+    },
+    {
+     "id": "corredera",
+     "label": "Fijo + corredera elevable",
+     "file": "opciones/puerta-terraza-corredera.glb"
+    }
+   ]
+  },
+  {
+   "id": "estores",
+   "label": "Estores",
+   "type": "toggle",
+   "prefix": "Estor_",
+   "default": "1"
   }
  ]
 }

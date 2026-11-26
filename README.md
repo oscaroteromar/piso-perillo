@@ -4,7 +4,13 @@ Visor web (solo lectura) del modelo de Blender del piso.
 
 - `escenas/*.glb` – una exportación por cada escena de `perillo.blend` (Original, Opción península, Opción cierre cocina)
 - `scenes.json` – lista de escenas, qué objeto pertenece a cada capa y colores de respaldo para los materiales procedurales
-- `opciones/*.glb` – opciones activables que se superponen a cualquier escena (suelo porcelánico en la cocina, ventanas del proyecto estándar); se exportan de las colecciones `10 Opcion suelo porcelanico` y `11 Opcion ventanas estandar` de `perillo.blend`
+- `opciones/*.glb` – opciones activables que se superponen a cualquier escena; se exportan de estas colecciones de `perillo.blend`:
+  - `suelo-porcelanico.glb` ← `10 Opcion suelo porcelanico`
+  - `ventanas-estandar.glb` ← `11 Opcion ventanas estandar` (V.1 / V.2, antepecho 1,075 m)
+  - `ventanas-mejora.glb` ← `12 Opcion ventanas mejora` (V.3 / V.4, a 0,25 m del suelo)
+  - `puerta-terraza-oscilobatiente.glb` ← `13 Puerta terraza fijo oscilobatiente`
+  - `puerta-terraza-corredera.glb` ← `14 Puerta terraza corredera elevable`
+  Los objetos cuyo nombre empieza por `Estor_` se encienden/apagan con la casilla «Estores».
 - `index.html` – el visor (three.js)
 
 ## Verlo en local
@@ -25,4 +31,4 @@ y abrir http://localhost:8000
 
 Al cambiar el modelo en Blender, volver a exportar cada escena a `escenas/<escena>.glb` (File → Export → glTF 2.0, formato .glb, "Visible objects" + "Active scene", sin cámaras ni luces), regenerar `scenes.json` si cambian los objetos, y subir los cambios. Si se añade una escena nueva hay que añadirla también a `scenes.json`.
 
-Las opciones se definen en `options` dentro de `scenes.json`. Para exportarlas: seleccionar solo los objetos de la colección y File → Export → glTF 2.0 (.glb) con "Selected objects", guardando en `opciones/<archivo>.glb`. El estado de las opciones queda en la URL (p. ej. `#original&suelo=porcelanico&ventanas=estandar`).
+Las opciones se definen en `options` dentro de `scenes.json`. Para exportarlas: seleccionar solo los objetos de la colección y File → Export → glTF 2.0 (.glb) con "Selected objects", guardando en `opciones/<archivo>.glb`. El estado de las opciones queda en la URL (p. ej. `#original&suelo=porcelanico&ventanas=estandar&puerta=corredera&estores=0`).
