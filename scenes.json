@@ -417,5 +417,41 @@
    0.15000000223517418,
    0.08249999955296516
   ]
- }
+ },
+ "options": [
+  {
+   "id": "suelo",
+   "label": "Suelo cocina",
+   "layer": "Acabados",
+   "default": "spc",
+   "choices": [
+    {
+     "id": "spc",
+     "label": "Vinílico SPC"
+    },
+    {
+     "id": "porcelanico",
+     "label": "Porcelánico",
+     "file": "opciones/suelo-porcelanico.glb"
+    }
+   ]
+  },
+  {
+   "id": "ventanas",
+   "label": "Ventanas",
+   "layer": "Estructura",
+   "default": "mejora",
+   "choices": [
+    {
+     "id": "mejora",
+     "label": "Ventanas mejora"
+    },
+    {
+     "id": "estandar",
+     "label": "Ventanas estándar",
+     "file": "opciones/ventanas-estandar.glb"
+    }
+   ]
+  }
+ ]
 }

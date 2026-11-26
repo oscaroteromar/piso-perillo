@@ -72,6 +72,7 @@
   <h1>Piso Perillo</h1>
   <div class="label">Opción</div>
   <select id="scenes" aria-label="Opción"></select>
+  <div id="options"></div>
   <div class="label">Mostrar</div>
   <div class="layers" id="layers"></div>
   <div class="label">Vista</div>
@@ -155,7 +156,60 @@ const loader = new GLTFLoader();
 const cache = {};          // id -> { model, groups }
 let current = null;
 
+// Opciones activables (suelo de cocina, ventanas): modelos aparte que se superponen a cualquier escena
+const optionSel = {};       // id opción -> id elección
+const optionModels = {};    // file -> modelo cargado
+function readHash() {
+  const [sceneId, ...rest] = location.hash.slice(1).split('&');
+  const params = new URLSearchParams(rest.join('&'));
+  for (const opt of info.options || [])
+    optionSel[opt.id] = opt.choices.some(c => c.id === params.get(opt.id)) ? params.get(opt.id) : opt.default;
+  return sceneId;
+}
+function writeHash() {
+  const extra = (info.options || []).filter(o => optionSel[o.id] !== o.default).map(o => `&${o.id}=${optionSel[o.id]}`).join('');
+  history.replaceState(null, '', '#' + (current?.id || '') + extra);
+}
+async function loadOption(file) {
+  if (optionModels[file]) return optionModels[file];
+  const gltf = await loader.loadAsync(file);
+  gltf.scene.traverse(prepMaterials);
+  scene.add(gltf.scene);
+  gltf.scene.visible = false;
+  return optionModels[file] = gltf.scene;
+}
+function applyOptions() {
+  for (const opt of info.options || [])
+    for (const c of opt.choices) {
+      const m = c.file && optionModels[c.file];
+      if (m) m.visible = optionSel[opt.id] === c.id && (layerOn[opt.layer] ?? true);
+    }
+}
+async function selectOption(opt, choiceId) {
+  optionSel[opt.id] = choiceId;
+  const c = opt.choices.find(c => c.id === choiceId);
+  if (c?.file && !optionModels[c.file]) { loadingEl.hidden = false; await loadOption(c.file); loadingEl.hidden = true; }
+  for (const b of document.querySelectorAll(`[data-opt="${opt.id}"]`)) b.setAttribute('aria-pressed', b.dataset.choice === choiceId);
+  applyOptions(); writeHash();
+}
+function buildOptionsUI() {
+  const el = document.getElementById('options');
+  for (const opt of info.options || []) {
+    const lab = document.createElement('div'); lab.className = 'label'; lab.textContent = opt.label;
+    const seg = document.createElement('div'); seg.className = 'seg';
+    for (const c of opt.choices) {
+      const b = document.createElement('button');
+      b.textContent = c.label; b.dataset.opt = opt.id; b.dataset.choice = c.id;
+      b.setAttribute('aria-pressed', optionSel[opt.id] === c.id);
+      b.onclick = () => selectOption(opt, c.id);
+      seg.appendChild(b);
+    }
+    el.append(lab, seg);
+  }
+}
+
 function applyLayers() {
+  applyOptions();
   if (!current) return;
   for (const [layer, objs] of Object.entries(current.groups)) {
     const on = layerOn[layer] ?? true;
@@ -177,24 +231,26 @@ function buildLayerUI(groups) {
   }
 }
 
+function prepMaterials(o) {
+  if (!o.isMesh) return;
+  for (const m of [].concat(o.material)) {
+    const c = info.fallbackColors?.[m.name];
+    if (c && !m.map) m.color.setRGB(c[0], c[1], c[2]);
+    if (/vidrio|cristal/i.test(m.name)) { m.transparent = true; m.opacity = Math.min(m.opacity, 0.3); m.depthWrite = false; }
+  }
+}
+
 async function loadScene(entry) {
   if (cache[entry.id]) return cache[entry.id];
   const gltf = await loader.loadAsync(entry.file);
   const model = gltf.scene;
-  model.traverse(o => {
-    if (!o.isMesh) return;
-    for (const m of [].concat(o.material)) {
-      const c = info.fallbackColors?.[m.name];
-      if (c) m.color.setRGB(c[0], c[1], c[2]);
-      if (/vidrio|cristal/i.test(m.name)) { m.transparent = true; m.opacity = Math.min(m.opacity, 0.3); }
-    }
-  });
+  model.traverse(prepMaterials);
   const groups = {};
   for (const [objName, layer] of Object.entries(entry.layers)) {
     const obj = model.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(objName));
     if (obj) (groups[layer] ||= []).push(obj);
   }
-  return cache[entry.id] = { model, groups };
+  return cache[entry.id] = { id: entry.id, model, groups };
 }
 
 const sceneBtns = document.getElementById('scenes');
@@ -215,11 +271,15 @@ async function show(id) {
     frame(false); framed = true;
   }
   loadingEl.hidden = true;
-  history.replaceState(null, '', '#' + entry.id);
+  writeHash();
 }
 for (const s of info.scenes) sceneBtns.add(new Option(s.name, s.id));
 sceneBtns.onchange = () => show(sceneBtns.value);
-await show(location.hash.slice(1));
+const startScene = readHash();
+buildOptionsUI();
+await Promise.all((info.options || []).flatMap(o => o.choices.filter(c => c.file && optionSel[o.id] === c.id).map(c => loadOption(c.file))));
+await show(startScene);
+(info.options || []).forEach(o => o.choices.forEach(c => c.file && loadOption(c.file).then(applyOptions)));   // precarga
 info.scenes.forEach(s => loadScene(s));   // precarga las demás
 
 renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
