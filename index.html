@@ -188,8 +188,14 @@ function applyOptions() {
     for (const c of opt.choices || []) {
       const m = c.file && optionModels[c.file];
       if (m) m.visible = choiceActive(opt, c) && (layerOn[opt.layer] ?? true);
-      if (current && c.hides && choiceActive(opt, c))
-        for (const n of c.hides) { const o = current.model.getObjectByName(n); if (o) o.visible = false; }
+      const active = choiceActive(opt, c), ps = c.perScene?.[current?.id];
+      if (current && active)
+        for (const n of [...(c.hides || []), ...(ps?.hides || [])]) { const o = current.model.getObjectByName(n); if (o) o.visible = false; }
+      // piezas que solo valen en algunas escenas (p. ej. la isla desplazada, solo en «Original»)
+      if (m) m.traverse(n => {
+        for (const p of Object.values(c.perScene || {}))
+          if (n.name.startsWith(p.show)) n.visible = !!(ps && p.show === ps.show);
+      });
     }
 }
 function choiceActive(opt, c) {

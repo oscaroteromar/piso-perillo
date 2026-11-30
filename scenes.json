@@ -491,7 +491,19 @@
      },
      "hides": [
       "Cortina_cocina"
-     ]
+     ],
+     "perScene": {
+      "original": {
+       "show": "IslaDesplazada_",
+       "hides": [
+        "Isla_cocina",
+        "Taburete_1",
+        "Taburete_2",
+        "Lampara_isla_1",
+        "Lampara_isla_2"
+       ]
+      }
+     }
     }
    ]
   },
