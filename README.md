@@ -33,3 +33,5 @@ y abrir http://localhost:8000
 Al cambiar el modelo en Blender, volver a exportar cada escena a `escenas/<escena>.glb` (File → Export → glTF 2.0, formato .glb, "Visible objects" + "Active scene", sin cámaras ni luces), regenerar `scenes.json` si cambian los objetos, y subir los cambios. Si se añade una escena nueva hay que añadirla también a `scenes.json`.
 
 Las opciones se definen en `options` dentro de `scenes.json`. Para exportarlas: seleccionar solo los objetos de la colección y File → Export → glTF 2.0 (.glb) con "Selected objects", guardando en `opciones/<archivo>.glb`. El estado de las opciones queda en la URL (p. ej. `#original&suelo=porcelanico&ventanas=estandar&puerta=corredera&estores=0`).
+
+Tras exportar, cambia `version` en `scenes.json` (p. ej. la fecha) para que los navegadores descarguen los modelos nuevos en lugar de los guardados en caché.

@@ -151,7 +151,8 @@ function resize() {
 addEventListener('resize', resize);
 resize();
 
-const info = await fetch('scenes.json').then(r => r.json());
+const info = await fetch('scenes.json', { cache: 'no-cache' }).then(r => r.json());
+const v = f => info.version ? `${f}?v=${info.version}` : f;   // evita que el navegador use modelos antiguos
 const loader = new GLTFLoader();
 const cache = {};          // id -> { model, groups }
 let current = null;
@@ -174,7 +175,7 @@ function writeHash() {
 }
 async function loadOption(file) {
   if (optionModels[file]) return optionModels[file];
-  const gltf = await loader.loadAsync(file);
+  const gltf = await loader.loadAsync(v(file));
   gltf.scene.traverse(prepMaterials);
   scene.add(gltf.scene);
   gltf.scene.visible = false;
@@ -268,7 +269,7 @@ function prepMaterials(o) {
 
 async function loadScene(entry) {
   if (cache[entry.id]) return cache[entry.id];
-  const gltf = await loader.loadAsync(entry.file);
+  const gltf = await loader.loadAsync(v(entry.file));
   const model = gltf.scene;
   model.traverse(prepMaterials);
   const groups = {};
