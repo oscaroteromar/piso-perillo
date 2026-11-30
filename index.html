@@ -187,15 +187,22 @@ function applyOptions() {
   for (const opt of info.options || [])
     for (const c of opt.choices || []) {
       const m = c.file && optionModels[c.file];
-      if (m) m.visible = optionSel[opt.id] === c.id && (layerOn[opt.layer] ?? true);
+      if (m) m.visible = choiceActive(opt, c) && (layerOn[opt.layer] ?? true);
+      if (current && c.hides && choiceActive(opt, c))
+        for (const n of c.hides) { const o = current.model.getObjectByName(n); if (o) o.visible = false; }
     }
+}
+function choiceActive(opt, c) {
+  return optionSel[opt.id] === c.id && Object.entries(c.requires || {}).every(([k, v]) => optionSel[k] === v);
 }
 async function selectOption(opt, choiceId) {
   optionSel[opt.id] = choiceId;
   const c = opt.choices.find(c => c.id === choiceId);
+  for (const [k, v] of Object.entries(c?.requires || {}))   // p. ej. la encimera bajo ventana necesita la ventana estándar
+    if (optionSel[k] !== v) { const o = info.options.find(o => o.id === k); if (o) await selectOption(o, v); }
   if (c?.file && !optionModels[c.file]) { loadingEl.hidden = false; await loadOption(c.file); loadingEl.hidden = true; }
   for (const b of document.querySelectorAll(`[data-opt="${opt.id}"]`)) b.setAttribute('aria-pressed', b.dataset.choice === choiceId);
-  applyOptions(); writeHash();
+  applyLayers(); writeHash();
 }
 function buildOptionsUI() {
   const el = document.getElementById('options');
@@ -222,12 +229,12 @@ function buildOptionsUI() {
 }
 
 function applyLayers() {
+  if (current)
+    for (const [layer, objs] of Object.entries(current.groups)) {
+      const on = layerOn[layer] ?? true;
+      objs.forEach(o => o.visible = on);
+    }
   applyOptions();
-  if (!current) return;
-  for (const [layer, objs] of Object.entries(current.groups)) {
-    const on = layerOn[layer] ?? true;
-    objs.forEach(o => o.visible = on);
-  }
 }
 
 function buildLayerUI(groups) {

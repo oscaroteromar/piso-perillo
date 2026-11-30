@@ -473,6 +473,29 @@
    ]
   },
   {
+   "id": "encimera",
+   "label": "Encimera bajo ventana (cocina)",
+   "layer": "Muebles",
+   "default": "no",
+   "choices": [
+    {
+     "id": "no",
+     "label": "No"
+    },
+    {
+     "id": "si",
+     "label": "Sí, con ventana estándar",
+     "file": "opciones/encimera-bajo-ventana.glb",
+     "requires": {
+      "ventanas": "estandar"
+     },
+     "hides": [
+      "Cortina_cocina"
+     ]
+    }
+   ]
+  },
+  {
    "id": "estores",
    "label": "Estores",
    "type": "toggle",

@@ -10,6 +10,7 @@ Visor web (solo lectura) del modelo de Blender del piso.
   - `ventanas-mejora.glb` ← `12 Opcion ventanas mejora` (V.3 / V.4, a 0,25 m del suelo)
   - `puerta-terraza-oscilobatiente.glb` ← `13 Puerta terraza fijo oscilobatiente`
   - `puerta-terraza-corredera.glb` ← `14 Puerta terraza corredera elevable`
+  - `encimera-bajo-ventana.glb` ← `15 Opcion encimera bajo ventana` (solo con ventana estándar; oculta `Cortina_cocina`)
   Los objetos cuyo nombre empieza por `Estor_` se encienden/apagan con la casilla «Estores».
 - `index.html` – el visor (three.js)
 
