@@ -543,23 +543,6 @@
  },
  "options": [
   {
-   "id": "suelo",
-   "label": "Suelo cocina",
-   "layer": "Acabados",
-   "default": "spc",
-   "choices": [
-    {
-     "id": "spc",
-     "label": "Vinílico SPC"
-    },
-    {
-     "id": "porcelanico",
-     "label": "Porcelánico",
-     "file": "opciones/suelo-porcelanico.glb"
-    }
-   ]
-  },
-  {
    "id": "ventanas",
    "label": "Ventanas",
    "layer": "Estructura",
@@ -678,5 +661,5 @@
    "default": "1"
   }
  ],
- "version": 202612051500
+ "version": 202612051515
 }
