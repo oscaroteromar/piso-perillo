@@ -177,7 +177,13 @@
     "Lav_puerta_izq": "Muebles",
     "Lav_tirador_der": "Muebles",
     "Lav_tirador_izq": "Muebles",
-    "Lav_zocalo": "Muebles"
+    "Lav_zocalo": "Muebles",
+    "Aseo_lavabo_peq": "Muebles",
+    "Aseo_lavabo_peq_cano": "Muebles",
+    "Aseo_lavabo_peq_espejo": "Muebles",
+    "Aseo_lavabo_peq_grifo": "Muebles",
+    "Aseo_lavabo_peq_seno": "Muebles",
+    "Aseo_lavabo_peq_sifon": "Muebles"
    }
   },
   {
@@ -315,7 +321,13 @@
     "Lav_puerta_izq": "Muebles",
     "Lav_tirador_der": "Muebles",
     "Lav_tirador_izq": "Muebles",
-    "Lav_zocalo": "Muebles"
+    "Lav_zocalo": "Muebles",
+    "Aseo_lavabo_peq": "Muebles",
+    "Aseo_lavabo_peq_cano": "Muebles",
+    "Aseo_lavabo_peq_espejo": "Muebles",
+    "Aseo_lavabo_peq_grifo": "Muebles",
+    "Aseo_lavabo_peq_seno": "Muebles",
+    "Aseo_lavabo_peq_sifon": "Muebles"
    }
   },
   {
@@ -500,7 +512,13 @@
     "Lav_puerta_izq": "Muebles",
     "Lav_tirador_der": "Muebles",
     "Lav_tirador_izq": "Muebles",
-    "Lav_zocalo": "Muebles"
+    "Lav_zocalo": "Muebles",
+    "Aseo_lavabo_peq": "Muebles",
+    "Aseo_lavabo_peq_cano": "Muebles",
+    "Aseo_lavabo_peq_espejo": "Muebles",
+    "Aseo_lavabo_peq_grifo": "Muebles",
+    "Aseo_lavabo_peq_seno": "Muebles",
+    "Aseo_lavabo_peq_sifon": "Muebles"
    }
   }
  ],
@@ -661,5 +679,5 @@
    "default": "1"
   }
  ],
- "version": 202612051515
+ "version": 202612051605
 }
