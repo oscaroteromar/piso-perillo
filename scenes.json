@@ -520,6 +520,29 @@
    ]
   },
   {
+   "id": "cocina",
+   "label": "Cocina",
+   "layer": "Muebles",
+   "default": "actual",
+   "choices": [
+    {
+     "id": "actual",
+     "label": "Actual"
+    },
+    {
+     "id": "electrodomesticos",
+     "label": "Con los electrodomésticos elegidos",
+     "file": "opciones/cocina-electrodomesticos.glb",
+     "requires": {
+      "hornos": "no"
+     },
+     "hides": [
+      "Cocina"
+     ]
+    }
+   ]
+  },
+  {
    "id": "hornos",
    "label": "Columna horno + microondas (prueba)",
    "layer": "Muebles",
@@ -544,5 +567,5 @@
    "default": "1"
   }
  ],
- "version": 202612051330
+ "version": 202612051350
 }
