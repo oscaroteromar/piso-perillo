@@ -136,7 +136,11 @@
     "Cota_texto_42": "Cotas",
     "Cota_texto_43": "Cotas",
     "Cota_texto_44": "Cotas",
-    "Cota_texto_45": "Cotas"
+    "Cota_texto_45": "Cotas",
+    "Cota_lineas_hueco_cocina": "Cotas",
+    "Cota_hueco_texto_0": "Cotas",
+    "Cota_hueco_texto_1": "Cotas",
+    "Cota_hueco_texto_2": "Cotas"
    }
   },
   {
@@ -233,7 +237,11 @@
     "Cota_pen_texto_3": "Cotas",
     "Cota_pen_texto_4": "Cotas",
     "Cota_pen_texto_5": "Cotas",
-    "Cota_pen_lineas": "Cotas"
+    "Cota_pen_lineas": "Cotas",
+    "Cota_lineas_hueco_cocina": "Cotas",
+    "Cota_hueco_texto_0": "Cotas",
+    "Cota_hueco_texto_1": "Cotas",
+    "Cota_hueco_texto_2": "Cotas"
    }
   },
   {
@@ -377,7 +385,11 @@
     "Cota_cocina_texto_0": "Cotas",
     "Cota_cocina_texto_1": "Cotas",
     "Cota_cocina_texto_2": "Cotas",
-    "Cota_cocina_lineas": "Cotas"
+    "Cota_cocina_lineas": "Cotas",
+    "Cota_lineas_hueco_cocina": "Cotas",
+    "Cota_hueco_texto_0": "Cotas",
+    "Cota_hueco_texto_1": "Cotas",
+    "Cota_hueco_texto_2": "Cotas"
    }
   }
  ],
@@ -508,6 +520,23 @@
    ]
   },
   {
+   "id": "hornos",
+   "label": "Columna horno + microondas (prueba)",
+   "layer": "Muebles",
+   "default": "no",
+   "choices": [
+    {
+     "id": "no",
+     "label": "No"
+    },
+    {
+     "id": "si",
+     "label": "Sí, junto a la ventana",
+     "file": "opciones/columna-hornos.glb"
+    }
+   ]
+  },
+  {
    "id": "estores",
    "label": "Estores",
    "type": "toggle",
@@ -515,5 +544,5 @@
    "default": "1"
   }
  ],
- "version": "202611301844"
+ "version": 202612051330
 }
