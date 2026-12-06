@@ -37,3 +37,7 @@ Al cambiar el modelo en Blender, volver a exportar cada escena a `escenas/<escen
 Las opciones se definen en `options` dentro de `scenes.json`. Para exportarlas: seleccionar solo los objetos de la colección y File → Export → glTF 2.0 (.glb) con "Selected objects", guardando en `opciones/<archivo>.glb`. El estado de las opciones queda en la URL (p. ej. `#original&suelo=porcelanico&ventanas=estandar&puerta=corredera&estores=0`).
 
 Tras exportar, cambia `version` en `scenes.json` (p. ej. la fecha) para que los navegadores descarguen los modelos nuevos en lugar de los guardados en caché.
+
+## three.js
+
+three.js r170 se sirve desde `vendor/three/` (copia de mrdoob/three.js, licencia MIT) en lugar de un CDN, para que bloqueadores como DuckDuckGo Privacy Essentials no impidan cargar el visor.
